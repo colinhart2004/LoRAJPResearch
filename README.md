@@ -65,5 +65,3 @@ python scripts/verify_install.py
    ```powershell
    python scripts/mine_lexicon.py
    ```
-
-*(Note: `data/raw/` is listed in `.gitignore`, so large raw dictionary archives stay out of version control.)*
