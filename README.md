@@ -48,3 +48,22 @@ python scripts/verify_install.py
   ```powershell
   pip install "numpy<2.0"
   ```
+
+---
+
+## Downloading JMdict (`data/raw/JMdict_e.xml`)
+
+1. Visit the official EDRDG JMdict page: https://www.edrdg.org/jmdict/j_jmdict.html
+2. Under the **Downloading** section, download **`JMdict_e.gz`** (the English-only JMdict archive).
+3. Create `data/raw/` (if it does not exist) and move `JMdict_e.gz` into `data/raw/`.
+4. Decompress `data/raw/JMdict_e.gz` to `data/raw/JMdict_e.xml` (note that standard archive tools extract `JMdict_e` without an extension, whereas `scripts/mine_lexicon.py` expects `data/raw/JMdict_e.xml`):
+   ```powershell
+   New-Item -ItemType Directory -Force -Path data\raw | Out-Null
+   python -c "import gzip, shutil; shutil.copyfileobj(gzip.open('data/raw/JMdict_e.gz', 'rb'), open('data/raw/JMdict_e.xml', 'wb'))"
+   ```
+5. Run the lexicon miner to generate `data/lexicon/candidates.json`:
+   ```powershell
+   python scripts/mine_lexicon.py
+   ```
+
+*(Note: `data/raw/` is listed in `.gitignore`, so large raw dictionary archives stay out of version control.)*
