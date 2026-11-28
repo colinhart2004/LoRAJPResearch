@@ -17,7 +17,7 @@ Course project investigating whether LoRA fine-tuning of `Qwen2.5-3B-Instruct` (
 Clone the repository, move into the project root, create a Python 3.12 virtual environment, and install `requirements.txt`:
 
 ```powershell
-git clone <repo-url>
+git clone https://github.com/colinhart2004/LoRAJPResearch.git
 cd <project-root>
 
 py -3.12 -m venv .venv
