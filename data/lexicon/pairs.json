@@ -1,0 +1,1134 @@
+[
+  {
+    "pair_id": "A_01_atsui",
+    "category": "A",
+    "shared_en_gloss": "hot",
+    "reading": "あつい",
+    "candidates": [
+      "暑い",
+      "熱い"
+    ],
+    "nuance_notes": "ambient weather/air vs. hot object/liquid/passion"
+  },
+  {
+    "pair_id": "A_02_au",
+    "category": "A",
+    "shared_en_gloss": "meet / fit",
+    "reading": "あう",
+    "candidates": [
+      "会う",
+      "合う"
+    ],
+    "nuance_notes": "meet a person vs. match/align/fit"
+  },
+  {
+    "pair_id": "A_03_arai",
+    "category": "A",
+    "shared_en_gloss": "coarse / rough",
+    "reading": "あらい",
+    "candidates": [
+      "粗い",
+      "荒い"
+    ],
+    "nuance_notes": "coarse grain/texture vs. wild/violent temper or waves"
+  },
+  {
+    "pair_id": "A_04_utsuru",
+    "category": "A",
+    "shared_en_gloss": "be captured / reflected",
+    "reading": "うつる",
+    "candidates": [
+      "写る",
+      "映る"
+    ],
+    "nuance_notes": "photographed/imaged vs. reflected/projected"
+  },
+  {
+    "pair_id": "A_05_okasu",
+    "category": "A",
+    "shared_en_gloss": "violate / risk / commit",
+    "reading": "おかす",
+    "candidates": [
+      "侵す",
+      "冒す",
+      "犯す"
+    ],
+    "nuance_notes": "invade/violate rights vs. brave danger vs. commit a crime"
+  },
+  {
+    "pair_id": "A_06_okosu",
+    "category": "A",
+    "shared_en_gloss": "cause / launch",
+    "reading": "おこす",
+    "candidates": [
+      "起こす",
+      "興す"
+    ],
+    "nuance_notes": "wake/cause event vs. found/revive industry"
+  },
+  {
+    "pair_id": "A_07_osaeru",
+    "category": "A",
+    "shared_en_gloss": "suppress / hold down",
+    "reading": "おさえる",
+    "candidates": [
+      "抑える",
+      "押さえる"
+    ],
+    "nuance_notes": "restrain emotion/inflation vs. physically press/grasp"
+  },
+  {
+    "pair_id": "A_08_osamaru",
+    "category": "A",
+    "shared_en_gloss": "settle / subside",
+    "reading": "おさまる",
+    "candidates": [
+      "収まる",
+      "治まる"
+    ],
+    "nuance_notes": "fit inside/resolve vs. pain/storm calms down"
+  },
+  {
+    "pair_id": "A_09_osameru",
+    "category": "A",
+    "shared_en_gloss": "obtain / govern / pay",
+    "reading": "おさめる",
+    "candidates": [
+      "収める",
+      "治める",
+      "納める"
+    ],
+    "nuance_notes": "achieve/store vs. rule/pacify vs. pay tax/deliver"
+  },
+  {
+    "pair_id": "A_10_kaeru",
+    "category": "A",
+    "shared_en_gloss": "change / replace / exchange",
+    "reading": "かえる",
+    "candidates": [
+      "変える",
+      "替える",
+      "換える"
+    ],
+    "nuance_notes": "alter vs. swap/replace vs. exchange currency/air"
+  },
+  {
+    "pair_id": "A_11_kaku",
+    "category": "A",
+    "shared_en_gloss": "write / draw",
+    "reading": "かく",
+    "candidates": [
+      "書く",
+      "描く"
+    ],
+    "nuance_notes": "write text vs. draw/paint/depict"
+  },
+  {
+    "pair_id": "A_12_kage",
+    "category": "A",
+    "shared_en_gloss": "shadow / shade",
+    "reading": "かげ",
+    "candidates": [
+      "影",
+      "陰"
+    ],
+    "nuance_notes": "cast shadow/silhouette vs. hidden shade/behind the scenes"
+  },
+  {
+    "pair_id": "A_13_kiku",
+    "category": "A",
+    "shared_en_gloss": "hear / listen / work",
+    "reading": "きく",
+    "candidates": [
+      "聞く",
+      "聴く",
+      "効く"
+    ],
+    "nuance_notes": "hear/ask vs. listen attentively to music vs. medicine/brake works"
+  },
+  {
+    "pair_id": "A_14_kotaeru",
+    "category": "A",
+    "shared_en_gloss": "answer / respond",
+    "reading": "こたえる",
+    "candidates": [
+      "答える",
+      "応える"
+    ],
+    "nuance_notes": "answer a question vs. live up to expectations"
+  },
+  {
+    "pair_id": "A_15_sasu",
+    "category": "A",
+    "shared_en_gloss": "stab / shine / point",
+    "reading": "さす",
+    "candidates": [
+      "刺す",
+      "差す",
+      "指す"
+    ],
+    "nuance_notes": "stab/sting vs. shine/hold umbrella vs. point at/indicate"
+  },
+  {
+    "pair_id": "A_16_sawaru",
+    "category": "A",
+    "shared_en_gloss": "touch / harm",
+    "reading": "さわる",
+    "candidates": [
+      "触る",
+      "障る"
+    ],
+    "nuance_notes": "physically touch vs. harm health/offend feelings"
+  },
+  {
+    "pair_id": "A_17_sou",
+    "category": "A",
+    "shared_en_gloss": "run along / comply",
+    "reading": "そう",
+    "candidates": [
+      "沿う",
+      "添う"
+    ],
+    "nuance_notes": "follow along river/policy vs. stay beside/meet wishes"
+  },
+  {
+    "pair_id": "A_18_tokeru",
+    "category": "A",
+    "shared_en_gloss": "melt / untie",
+    "reading": "とける",
+    "candidates": [
+      "溶ける",
+      "解ける"
+    ],
+    "nuance_notes": "melt/dissolve physically vs. untie/be solved"
+  },
+  {
+    "pair_id": "A_19_toru",
+    "category": "A",
+    "shared_en_gloss": "take / adopt / shoot / ingest",
+    "reading": "とる",
+    "candidates": [
+      "取る",
+      "採る",
+      "撮る",
+      "摂る"
+    ],
+    "nuance_notes": "general take vs. adopt/pick/hire vs. take photo vs. consume nutrients"
+  },
+  {
+    "pair_id": "A_20_naosu",
+    "category": "A",
+    "shared_en_gloss": "fix / cure",
+    "reading": "なおす",
+    "candidates": [
+      "直す",
+      "治す"
+    ],
+    "nuance_notes": "repair object/mistake vs. heal illness/injury"
+  },
+  {
+    "pair_id": "A_21_naku",
+    "category": "A",
+    "shared_en_gloss": "cry",
+    "reading": "なく",
+    "candidates": [
+      "泣く",
+      "鳴く"
+    ],
+    "nuance_notes": "human weeping vs. animal/bird calling"
+  },
+  {
+    "pair_id": "A_22_nozomu",
+    "category": "A",
+    "shared_en_gloss": "wish / face",
+    "reading": "のぞむ",
+    "candidates": [
+      "望む",
+      "臨む"
+    ],
+    "nuance_notes": "hope/desire vs. face/attend event or overlook view"
+  },
+  {
+    "pair_id": "A_23_hiku",
+    "category": "A",
+    "shared_en_gloss": "pull / play",
+    "reading": "ひく",
+    "candidates": [
+      "引く",
+      "弾く"
+    ],
+    "nuance_notes": "pull/subtract vs. play stringed/keyboard instrument"
+  },
+  {
+    "pair_id": "A_24_miru",
+    "category": "A",
+    "shared_en_gloss": "see / watch / examine",
+    "reading": "みる",
+    "candidates": [
+      "見る",
+      "観る",
+      "診る"
+    ],
+    "nuance_notes": "general see vs. watch show/sport vs. doctor examines patient"
+  },
+  {
+    "pair_id": "A_25_yameru",
+    "category": "A",
+    "shared_en_gloss": "stop / quit",
+    "reading": "やめる",
+    "candidates": [
+      "止める",
+      "辞める"
+    ],
+    "nuance_notes": "stop activity/habit vs. resign from job/organization"
+  },
+  {
+    "pair_id": "B_01_idou",
+    "category": "B",
+    "shared_en_gloss": "transfer / move",
+    "reading": "いどう",
+    "candidates": [
+      "異動",
+      "移動"
+    ],
+    "nuance_notes": "personnel job transfer vs. physical movement"
+  },
+  {
+    "pair_id": "B_02_kaitou",
+    "category": "B",
+    "shared_en_gloss": "answer",
+    "reading": "かいとう",
+    "candidates": [
+      "回答",
+      "解答"
+    ],
+    "nuance_notes": "reply to inquiry/survey vs. solution to exam/puzzle"
+  },
+  {
+    "pair_id": "B_03_kasetsu",
+    "category": "B",
+    "shared_en_gloss": "temporary / hypothesis",
+    "reading": "かせつ",
+    "candidates": [
+      "仮設",
+      "仮説"
+    ],
+    "nuance_notes": "temporary structure vs. scientific hypothesis"
+  },
+  {
+    "pair_id": "B_04_kikan",
+    "category": "B",
+    "shared_en_gloss": "organ / agency",
+    "reading": "きかん",
+    "candidates": [
+      "器官",
+      "機関"
+    ],
+    "nuance_notes": "biological organ vs. institution/engine"
+  },
+  {
+    "pair_id": "B_05_kishou",
+    "category": "B",
+    "shared_en_gloss": "temperament / weather",
+    "reading": "きしょう",
+    "candidates": [
+      "気性",
+      "気象"
+    ],
+    "nuance_notes": "personal disposition vs. meteorological conditions"
+  },
+  {
+    "pair_id": "B_06_kyousou",
+    "category": "B",
+    "shared_en_gloss": "competition / race",
+    "reading": "きょうそう",
+    "candidates": [
+      "競争",
+      "競走"
+    ],
+    "nuance_notes": "general/economic competition vs. physical running/speed race"
+  },
+  {
+    "pair_id": "B_07_gunshuu",
+    "category": "B",
+    "shared_en_gloss": "crowd",
+    "reading": "ぐんしゅう",
+    "candidates": [
+      "群衆",
+      "群集"
+    ],
+    "nuance_notes": "crowd of people vs. biological/general cluster or swarm"
+  },
+  {
+    "pair_id": "B_08_saigo",
+    "category": "B",
+    "shared_en_gloss": "last / death",
+    "reading": "さいご",
+    "candidates": [
+      "最後",
+      "最期"
+    ],
+    "nuance_notes": "final item/time vs. final moments of life"
+  },
+  {
+    "pair_id": "B_09_saishou",
+    "category": "B",
+    "shared_en_gloss": "minimum",
+    "reading": "さいしょう",
+    "candidates": [
+      "最小",
+      "最少"
+    ],
+    "nuance_notes": "smallest in size/scale vs. fewest in count/quantity"
+  },
+  {
+    "pair_id": "B_10_shikkou_shikou",
+    "category": "B",
+    "shared_en_gloss": "execution / enforcement",
+    "reading": "しこう",
+    "candidates": [
+      "施工",
+      "施行"
+    ],
+    "nuance_notes": "construction execution vs. putting law into effect"
+  },
+  {
+    "pair_id": "B_11_shoushuu",
+    "category": "B",
+    "shared_en_gloss": "convening",
+    "reading": "しょうしゅう",
+    "candidates": [
+      "召集",
+      "招集"
+    ],
+    "nuance_notes": "parliamentary/official summons vs. calling team/meeting"
+  },
+  {
+    "pair_id": "B_12_shousuu",
+    "category": "B",
+    "shared_en_gloss": "decimal / minority",
+    "reading": "しょうすう",
+    "candidates": [
+      "小数",
+      "少数"
+    ],
+    "nuance_notes": "mathematical decimal vs. small number/minority"
+  },
+  {
+    "pair_id": "B_13_shirei",
+    "category": "B",
+    "shared_en_gloss": "command",
+    "reading": "しれい",
+    "candidates": [
+      "司令",
+      "指令"
+    ],
+    "nuance_notes": "military commander/HQ vs. operational directive/order"
+  },
+  {
+    "pair_id": "B_14_shinkou",
+    "category": "B",
+    "shared_en_gloss": "invasion",
+    "reading": "しんこう",
+    "candidates": [
+      "侵攻",
+      "進攻"
+    ],
+    "nuance_notes": "hostile invasion vs. military advance/offensive"
+  },
+  {
+    "pair_id": "B_15_shindou",
+    "category": "B",
+    "shared_en_gloss": "vibration",
+    "reading": "しんどう",
+    "candidates": [
+      "振動",
+      "震動"
+    ],
+    "nuance_notes": "mechanical oscillation vs. seismic shaking/tremor"
+  },
+  {
+    "pair_id": "B_16_seitou",
+    "category": "B",
+    "shared_en_gloss": "legitimate",
+    "reading": "せいとう",
+    "candidates": [
+      "正当",
+      "正統"
+    ],
+    "nuance_notes": "legally/morally justified vs. orthodox lineage"
+  },
+  {
+    "pair_id": "B_17_taisei",
+    "category": "B",
+    "shared_en_gloss": "posture",
+    "reading": "たいせい",
+    "candidates": [
+      "体勢",
+      "態勢"
+    ],
+    "nuance_notes": "physical body stance vs. organizational readiness"
+  },
+  {
+    "pair_id": "B_18_tenpu",
+    "category": "B",
+    "shared_en_gloss": "attachment",
+    "reading": "てんぷ",
+    "candidates": [
+      "添付",
+      "貼付"
+    ],
+    "nuance_notes": "attaching file/document vs. pasting stamp/label"
+  },
+  {
+    "pair_id": "B_19_doushi",
+    "category": "B",
+    "shared_en_gloss": "fellow / comrade",
+    "reading": "どうし",
+    "candidates": [
+      "同士",
+      "同志"
+    ],
+    "nuance_notes": "mutual peers vs. ideological comrades"
+  },
+  {
+    "pair_id": "B_20_hanmen",
+    "category": "B",
+    "shared_en_gloss": "other side",
+    "reading": "はんめん",
+    "candidates": [
+      "半面",
+      "反面"
+    ],
+    "nuance_notes": "one aspect/half vs. contrasting/opposite side"
+  },
+  {
+    "pair_id": "B_21_hisshi",
+    "category": "B",
+    "shared_en_gloss": "desperate / inevitable",
+    "reading": "ひっし",
+    "candidates": [
+      "必死",
+      "必至"
+    ],
+    "nuance_notes": "desperate effort vs. unavoidable outcome"
+  },
+  {
+    "pair_id": "B_22_fudan",
+    "category": "B",
+    "shared_en_gloss": "usual / ceaseless",
+    "reading": "ふだん",
+    "candidates": [
+      "普段",
+      "不断"
+    ],
+    "nuance_notes": "everyday/ordinarily vs. continuous/unremitting"
+  },
+  {
+    "pair_id": "B_23_heikou",
+    "category": "B",
+    "shared_en_gloss": "parallel",
+    "reading": "へいこう",
+    "candidates": [
+      "並行",
+      "平行"
+    ],
+    "nuance_notes": "running concurrently vs. geometrically parallel"
+  },
+  {
+    "pair_id": "B_24_hoshou",
+    "category": "B",
+    "shared_en_gloss": "guarantee / security / compensation",
+    "reading": "ほしょう",
+    "candidates": [
+      "保証",
+      "保障",
+      "補償"
+    ],
+    "nuance_notes": "warranty vs. social/national security vs. financial reimbursement"
+  },
+  {
+    "pair_id": "B_25_seisaku",
+    "category": "B",
+    "shared_en_gloss": "production",
+    "reading": "せいさく",
+    "candidates": [
+      "製作",
+      "制作"
+    ],
+    "nuance_notes": "industrial manufacturing vs. creative/artistic production"
+  },
+  {
+    "pair_id": "C_01_cold",
+    "category": "C",
+    "shared_en_gloss": "cold",
+    "reading": null,
+    "candidates": [
+      "寒い",
+      "冷たい"
+    ],
+    "nuance_notes": "ambient weather vs. cold to touch/water/attitude"
+  },
+  {
+    "pair_id": "C_02_wear",
+    "category": "C",
+    "shared_en_gloss": "to wear",
+    "reading": null,
+    "candidates": [
+      "着る",
+      "履く",
+      "被る"
+    ],
+    "nuance_notes": "upper-body clothes vs. shoes/pants vs. headwear"
+  },
+  {
+    "pair_id": "C_03_know",
+    "category": "C",
+    "shared_en_gloss": "to know / understand",
+    "reading": null,
+    "candidates": [
+      "知る",
+      "分かる"
+    ],
+    "nuance_notes": "factual info vs. comprehend/figure out"
+  },
+  {
+    "pair_id": "C_04_think",
+    "category": "C",
+    "shared_en_gloss": "to think",
+    "reading": null,
+    "candidates": [
+      "思う",
+      "考える"
+    ],
+    "nuance_notes": "intuitive feeling/opinion vs. analytical reasoning"
+  },
+  {
+    "pair_id": "C_05_build",
+    "category": "C",
+    "shared_en_gloss": "to build",
+    "reading": null,
+    "candidates": [
+      "作る",
+      "建てる",
+      "築く"
+    ],
+    "nuance_notes": "make object vs. erect building vs. build foundation/relationship"
+  },
+  {
+    "pair_id": "C_06_carry",
+    "category": "C",
+    "shared_en_gloss": "to carry",
+    "reading": null,
+    "candidates": [
+      "持つ",
+      "運ぶ"
+    ],
+    "nuance_notes": "hold on person vs. transport from place to place"
+  },
+  {
+    "pair_id": "C_07_damage",
+    "category": "C",
+    "shared_en_gloss": "to damage",
+    "reading": null,
+    "candidates": [
+      "壊す",
+      "傷つける",
+      "痛める"
+    ],
+    "nuance_notes": "break object vs. wound/hurt feelings vs. strain body/spoil food"
+  },
+  {
+    "pair_id": "C_08_plan",
+    "category": "C",
+    "shared_en_gloss": "to plan",
+    "reading": null,
+    "candidates": [
+      "企てる",
+      "図る",
+      "企む"
+    ],
+    "nuance_notes": "undertake/plan project vs. aim/strive for vs. scheme/plot"
+  },
+  {
+    "pair_id": "C_09_divide",
+    "category": "C",
+    "shared_en_gloss": "to divide",
+    "reading": null,
+    "candidates": [
+      "割る",
+      "区切る",
+      "隔てる"
+    ],
+    "nuance_notes": "break/divide math vs. punctuate/partition vs. separate by barrier"
+  },
+  {
+    "pair_id": "C_10_endure",
+    "category": "C",
+    "shared_en_gloss": "to endure",
+    "reading": null,
+    "candidates": [
+      "耐える",
+      "凌ぐ",
+      "持ちこたえる"
+    ],
+    "nuance_notes": "bear hardship vs. tide over/surpass vs. hold out under pressure"
+  },
+  {
+    "pair_id": "C_11_escape",
+    "category": "C",
+    "shared_en_gloss": "to escape",
+    "reading": null,
+    "candidates": [
+      "逃げる",
+      "逃れる"
+    ],
+    "nuance_notes": "physically run away vs. evade responsibility/fate"
+  },
+  {
+    "pair_id": "C_12_exceed",
+    "category": "C",
+    "shared_en_gloss": "to exceed",
+    "reading": null,
+    "candidates": [
+      "越える",
+      "勝る",
+      "過ぎる"
+    ],
+    "nuance_notes": "cross limit/barrier vs. surpass in quality vs. go past time/limit"
+  },
+  {
+    "pair_id": "C_13_exclude",
+    "category": "C",
+    "shared_en_gloss": "to exclude",
+    "reading": null,
+    "candidates": [
+      "除く",
+      "省く",
+      "外す"
+    ],
+    "nuance_notes": "except from set vs. omit/save steps vs. detach/drop from lineup"
+  },
+  {
+    "pair_id": "C_14_express",
+    "category": "C",
+    "shared_en_gloss": "to express",
+    "reading": null,
+    "candidates": [
+      "表す",
+      "述べる"
+    ],
+    "nuance_notes": "represent/symbolize vs. state/explain in words"
+  },
+  {
+    "pair_id": "C_15_handle",
+    "category": "C",
+    "shared_en_gloss": "to handle",
+    "reading": null,
+    "candidates": [
+      "使う",
+      "扱う",
+      "操る"
+    ],
+    "nuance_notes": "use tool vs. deal with customers/data vs. manipulate skillfully"
+  },
+  {
+    "pair_id": "C_16_hit",
+    "category": "C",
+    "shared_en_gloss": "to hit",
+    "reading": null,
+    "candidates": [
+      "叩く",
+      "打つ",
+      "殴る"
+    ],
+    "nuance_notes": "tap/clap/knock vs. strike/type vs. punch violently"
+  },
+  {
+    "pair_id": "C_17_imitate",
+    "category": "C",
+    "shared_en_gloss": "to imitate",
+    "reading": null,
+    "candidates": [
+      "真似る",
+      "倣う",
+      "見習う"
+    ],
+    "nuance_notes": "mimic casually vs. follow precedent vs. learn from role model"
+  },
+  {
+    "pair_id": "C_18_live",
+    "category": "C",
+    "shared_en_gloss": "to live",
+    "reading": null,
+    "candidates": [
+      "生きる",
+      "暮らす",
+      "過ごす"
+    ],
+    "nuance_notes": "be alive vs. lead daily life vs. spend time"
+  },
+  {
+    "pair_id": "C_19_miss",
+    "category": "C",
+    "shared_en_gloss": "to miss",
+    "reading": null,
+    "candidates": [
+      "見逃す",
+      "見失う",
+      "懐かしむ"
+    ],
+    "nuance_notes": "overlook vs. lose sight of vs. feel nostalgic for"
+  },
+  {
+    "pair_id": "C_20_notice",
+    "category": "C",
+    "shared_en_gloss": "to notice",
+    "reading": null,
+    "candidates": [
+      "気づく",
+      "悟る",
+      "見かける"
+    ],
+    "nuance_notes": "become aware vs. realize deeply vs. happen to spot"
+  },
+  {
+    "pair_id": "C_21_postpone",
+    "category": "C",
+    "shared_en_gloss": "to postpone",
+    "reading": null,
+    "candidates": [
+      "見送る",
+      "持ち越す",
+      "見合わせる"
+    ],
+    "nuance_notes": "defer/pass up vs. carry over to next term vs. suspend/hold off"
+  },
+  {
+    "pair_id": "C_22_save",
+    "category": "C",
+    "shared_en_gloss": "to save",
+    "reading": null,
+    "candidates": [
+      "助ける",
+      "救う"
+    ],
+    "nuance_notes": "help someone vs. rescue from grave danger/salvation"
+  },
+  {
+    "pair_id": "C_23_shine",
+    "category": "C",
+    "shared_en_gloss": "to shine",
+    "reading": null,
+    "candidates": [
+      "光る",
+      "輝く",
+      "照る"
+    ],
+    "nuance_notes": "emit/reflect light vs. sparkle brilliantly vs. sun/moon shines down"
+  },
+  {
+    "pair_id": "C_24_tie",
+    "category": "C",
+    "shared_en_gloss": "to tie",
+    "reading": null,
+    "candidates": [
+      "結ぶ",
+      "縛る",
+      "締める"
+    ],
+    "nuance_notes": "tie knot/contract vs. bind tightly with rope vs. fasten belt/tie"
+  },
+  {
+    "pair_id": "C_25_train",
+    "category": "C",
+    "shared_en_gloss": "to train",
+    "reading": null,
+    "candidates": [
+      "育てる",
+      "鍛える",
+      "練る"
+    ],
+    "nuance_notes": "raise/nurture vs. strengthen body/skill vs. refine a plan"
+  },
+  {
+    "pair_id": "D_01_open",
+    "category": "D",
+    "shared_en_gloss": "open",
+    "reading": null,
+    "candidates": [
+      "開ける",
+      "開く"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_02_begin",
+    "category": "D",
+    "shared_en_gloss": "to begin",
+    "reading": null,
+    "candidates": [
+      "始める",
+      "始まる"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_03_end",
+    "category": "D",
+    "shared_en_gloss": "to end",
+    "reading": null,
+    "candidates": [
+      "終える",
+      "終わる"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_04_increase",
+    "category": "D",
+    "shared_en_gloss": "to increase",
+    "reading": null,
+    "candidates": [
+      "増やす",
+      "増える"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_05_move",
+    "category": "D",
+    "shared_en_gloss": "to move",
+    "reading": null,
+    "candidates": [
+      "動かす",
+      "動く"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_06_drop",
+    "category": "D",
+    "shared_en_gloss": "to drop",
+    "reading": null,
+    "candidates": [
+      "落とす",
+      "落ちる"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_07_burn",
+    "category": "D",
+    "shared_en_gloss": "to burn",
+    "reading": null,
+    "candidates": [
+      "燃やす",
+      "燃える"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_08_turn",
+    "category": "D",
+    "shared_en_gloss": "to turn",
+    "reading": null,
+    "candidates": [
+      "回す",
+      "回る"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_09_accumulate",
+    "category": "D",
+    "shared_en_gloss": "to accumulate",
+    "reading": null,
+    "candidates": [
+      "溜める",
+      "溜まる"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_10_stack",
+    "category": "D",
+    "shared_en_gloss": "to pile up / overlap",
+    "reading": null,
+    "candidates": [
+      "重ねる",
+      "重なる"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_11_assemble",
+    "category": "D",
+    "shared_en_gloss": "to gather / assemble",
+    "reading": null,
+    "candidates": [
+      "集める",
+      "集まる"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_12_advance",
+    "category": "D",
+    "shared_en_gloss": "to advance",
+    "reading": null,
+    "candidates": [
+      "進める",
+      "進む"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_13_stretch",
+    "category": "D",
+    "shared_en_gloss": "to stretch / grow",
+    "reading": null,
+    "candidates": [
+      "伸ばす",
+      "伸びる"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_14_return",
+    "category": "D",
+    "shared_en_gloss": "to return",
+    "reading": null,
+    "candidates": [
+      "戻す",
+      "戻る"
+    ],
+    "nuance_notes": "transitive: put back vs. intransitive: come back"
+  },
+  {
+    "pair_id": "D_15_roll",
+    "category": "D",
+    "shared_en_gloss": "to roll",
+    "reading": null,
+    "candidates": [
+      "転がす",
+      "転がる"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_16_scatter",
+    "category": "D",
+    "shared_en_gloss": "to scatter",
+    "reading": null,
+    "candidates": [
+      "散らす",
+      "散る"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_17_separate",
+    "category": "D",
+    "shared_en_gloss": "to separate",
+    "reading": null,
+    "candidates": [
+      "分ける",
+      "分かれる"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_18_penetrate",
+    "category": "D",
+    "shared_en_gloss": "to pass through",
+    "reading": null,
+    "candidates": [
+      "通す",
+      "通る"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_19_align",
+    "category": "D",
+    "shared_en_gloss": "to align / assemble set",
+    "reading": null,
+    "candidates": [
+      "揃える",
+      "揃う"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_20_decide",
+    "category": "D",
+    "shared_en_gloss": "to decide",
+    "reading": null,
+    "candidates": [
+      "決める",
+      "決まる"
+    ],
+    "nuance_notes": "transitive vs. intransitive"
+  },
+  {
+    "pair_id": "D_21_ask_register",
+    "category": "D",
+    "shared_en_gloss": "to ask",
+    "reading": null,
+    "candidates": [
+      "尋ねる",
+      "問う",
+      "伺う"
+    ],
+    "nuance_notes": "neutral inquire vs. formal/abstract question vs. humble keigo"
+  },
+  {
+    "pair_id": "D_22_say_register",
+    "category": "D",
+    "shared_en_gloss": "to say",
+    "reading": null,
+    "candidates": [
+      "言う",
+      "申す",
+      "仰る"
+    ],
+    "nuance_notes": "plain vs. humble keigo vs. honorific keigo"
+  },
+  {
+    "pair_id": "D_23_eat_register",
+    "category": "D",
+    "shared_en_gloss": "to eat",
+    "reading": null,
+    "candidates": [
+      "食べる",
+      "頂く",
+      "召し上がる"
+    ],
+    "nuance_notes": "plain vs. humble keigo vs. honorific keigo"
+  },
+  {
+    "pair_id": "D_24_go_register",
+    "category": "D",
+    "shared_en_gloss": "to go",
+    "reading": null,
+    "candidates": [
+      "行く",
+      "参る",
+      "いらっしゃる"
+    ],
+    "nuance_notes": "plain vs. humble keigo vs. honorific keigo"
+  },
+  {
+    "pair_id": "D_25_give_receive",
+    "category": "D",
+    "shared_en_gloss": "give / receive",
+    "reading": null,
+    "candidates": [
+      "あげる",
+      "くれる",
+      "もらう"
+    ],
+    "nuance_notes": "out-group give vs. toward-speaker give vs. receive"
+  }
+]

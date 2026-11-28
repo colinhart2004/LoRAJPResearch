@@ -1,0 +1,30 @@
+--extra-index-url https://rocm.nightlies.amd.com/v2-staging/gfx103X-dgpu/
+--pre
+
+# AMD ROCm SDK & PyTorch (Windows 11, Python 3.12, RDNA 2 / gfx103X-dgpu)
+rocm[libraries,devel]
+torch
+torchvision
+torchaudio
+
+# Core ML & Fine-Tuning
+transformers
+peft
+trl
+datasets
+accelerate
+hqq
+
+# Japanese NLP & Evaluation
+sudachipy
+sudachidict_full
+sacrebleu
+
+# Data Processing & Visualization
+lxml
+pandas
+matplotlib
+seaborn
+
+# Troubleshooting: uncomment if ROCm PyTorch wheels conflict with NumPy 2.x
+# numpy<2.0

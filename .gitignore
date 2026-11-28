@@ -1,0 +1,43 @@
+# Project planning docs
+Plans/
+ProjectDetailPDFs/
+
+# Python & virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ML data, large archives & model artifacts
+data/raw/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.zip
+*.tar.gz
+*.gz
+*.xz
+.cache/
+wandb/
+
+# Jupyter & secrets
+.ipynb_checkpoints/
+.env
+.env.*
+
+# IDE & OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
