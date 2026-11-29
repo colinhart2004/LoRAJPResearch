@@ -1,3 +1,5 @@
+"""jsonify a dictionary of key=vocab readings values=lemma (1st dictionary kanji reading) pairs & prefilter JMdict entries by common priority tags"""
+
 import json
 from collections import defaultdict
 from lxml import etree
