@@ -16,11 +16,21 @@ JA_EN_RATIO_LOWER_BOUND = 0.2
 JA_EN_RATIO_UPPER_BOUND = 2.5
 
 #jpara crawl settings
-BICLEANER_MIN_DEFAULT = 0.70
 JPARA_MAX_LINES = 2_000_000
 
 #seed for rng in main
 SEED=42
+
+###overfitting/balancing variables###
+#too little sentences fitting any given sense will lead the model to 
+#shortcut to other senses of a given EN->JP translation of a given word
+MIN_PER_SENSE = 15
+#too many sentences fitting any given sense will lead the model to 
+#short to use this sense more than other senses to translate EN->JP for given word
+MAX_PER_SENSE = 80
+#to prevent catastrophic forgetting/overfit, add non-one lemma sentences to LoRA data
+REGULARIZATION_POOL_CAP = 15_000
+
 
 TOKENIZER = Dictionary(dict="full").create()
 #regex to capture Hiragana + Katakana (\u3040 to \u30FF) and Kanji (\u4e00 to \u9fff)
@@ -69,28 +79,23 @@ def iter_tatoeba(path: Path):
             #output each item to caller with yield, generate UID in dimension 0000000
             yield f"tatoeba_{idx:07d}", en, ja, "tatoeba"
 
-def iter_jparacrawl(path: Path, bicleaner_min: float, max_lines: int):
-    if not path.exists():
-        return
-    with path.open("r", encoding="utf-8", errors="replace") as f:
-        #add line numbers with enumerate
-        for idx, line in enumerate(f):
+def iter_jparacrawl(jparacrawl_dir: Path, max_lines: int):
+    en_path = jparacrawl_dir / "JParaCrawl.en-ja.en"
+    ja_path = jparacrawl_dir / "JParaCrawl.en-ja.ja"
+    if not en_path.exists() or not ja_path.exists():
+        raise FileNotFoundError(
+            f"JParaCrawl files not found at {en_path} and {ja_path}. "
+            "Extract en-ja.txt.zip into data/raw/en-ja.txt/."
+        )
+    with (
+        en_path.open("r", encoding="utf-8", errors="replace") as enf,
+        ja_path.open("r", encoding="utf-8", errors="replace") as jaf,
+    ):
+        for idx, (en_line, ja_line) in enumerate(zip(enf, jaf)):
             #abide by max_lines specified in parameter
             if max_lines > 0 and idx >= max_lines:
                 break
-            #TSV capture
-            parts = line.rstrip("\r\n").split("\t")
-            #skip malformed lines
-            if len(parts) < 5:
-                continue
-            try:
-                score = float(parts[2])
-            except ValueError:
-                continue
-            #skip scores that are lower than bicleaner_min
-            if score < bicleaner_min:
-                continue
-            en,ja = parts[3].strip(), parts[4].strip()
+            en, ja = en_line.strip(), ja_line.strip()
             #output each pair to caller with yield, generate UID in dimension 00000000
             yield f"jparacrawl_{idx:08d}", en, ja, "jparacrawl"
 
@@ -134,21 +139,20 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build Balanced EN->JP lexical-pair dataset.")
     parser.add_argument("--pairs-json", type=Path, default=Path("data/lexicon/pairs.json"))
     parser.add_argument("--tatoeba-path", type=Path, default=Path("data/raw/tatoeba/jpn.txt"))
-    parser.add_argument("--jparacrawl-path", type=Path, default=Path("data/raw/en-ja/en-ja.bicleaner05.txt"))
+    parser.add_argument("--jparacrawl-dir", type=Path, default=Path("data/raw/en-ja.txt"))
     parser.add_argument("--flores-dir", type=Path, default=Path("data/raw/flores200_dataset"))
     parser.add_argument("--out-dir", type=Path, default=Path("data/processed"))
-    parser.add_argument("--bicleaner-min", type=float, default=BICLEANER_MIN_DEFAULT)
     parser.add_argument("--jparacrawl-max-lines", type=int, default=JPARA_MAX_LINES)
-    parser.add_argument("--min-per-sense", type=int, default=15)
-    parser.add_argument("--max-per-sense", type=int, default=80)
-    parser.add_argument("--anchor-pool-cap", type=int, default=15_000)
+    parser.add_argument("--min-per-sense", type=int, default=MIN_PER_SENSE)
+    parser.add_argument("--max-per-sense", type=int, default=MAX_PER_SENSE)
+    parser.add_argument("--regularization-pool-cap", type=int, default=REGULARIZATION_POOL_CAP)
     parser.add_argument("--seed", type=int, default=SEED)
     args = parser.parse_args()
 
-    rnd = random.Random(args.seed)
+    rng = random.Random(args.seed)
     #load pairs and dictionary of key:id value:pair
     pairs = json.loads(args.pairs_json.read_text(encoding="utf-8"))
-    pairs_by_id = {p["pair_id"]: p for p in pairs}
+    pair_by_id = {p["pair_id"]: p for p in pairs}
     #key:candidate (kanji associated with reading) values:pairs
     lemma_to_pairs: dict[str,list[dict]] = defaultdict(list)
     for p in pairs:
@@ -170,7 +174,7 @@ def main() -> None:
     seen_en: set[str] = set()
     #pair_id -> lemma -> list[row]
     raw_buckets: dict[str,dict[str,list[dict]]] = defaultdict(lambda: defaultdict(list))
-    anchor_pool: list[dict] = []
+    regularization_pool: list[dict] = []
 
     stream = list(iter_tatoeba(args.tatoeba_path))
     print(f"Loaded {len(stream):,} Tatoeba lines; streaming JParaCrawl (max {args.jparacrawl_max_lines:,})...")
@@ -223,9 +227,9 @@ def main() -> None:
                 matched_any = True
                 funnel["matched_single_candidate_rows"] += 1
 
-        #find passages not single_candidate matched and fill anchor_pool to cap
-        if not matched_any and len(anchor_pool) < args.anchor_pool_cap:
-            anchor_pool.append({
+        #find passages not single_candidate matched and fill regularization_pool to cap
+        if not matched_any and len(regularization_pool) < args.regularization_pool_cap:
+            regularization_pool.append({
                 "id": rec_id,
                 "pair_id": "ANCHOR",
                 "category": "GENERAL",
@@ -240,12 +244,179 @@ def main() -> None:
     for rec in tqdm(stream, desc="Tatoeba"):
         process_record(*rec)
 
-    #process records in JParaCrawl's devtest dataset and add progress bar
+    #process records in OPUS JParaCrawl dataset and add progress bar
     for rec in tqdm(
-        iter_jparacrawl(args.jparacrawl_path, args.bicleaner_min, args.jparacrawl_max_lines),
+        iter_jparacrawl(args.jparacrawl_dir, args.jparacrawl_max_lines),
         desc="JParaCrawl",
         total=args.jparacrawl_max_lines if args.jparacrawl_max_lines > 0 else None,
     ):
         process_record(*rec)
+
+    #balance senses per pair (2,3, or 4 candidates)
+    balanced_by_pair: dict[str,dict[str,list[dict]]] = {}
+    pair_balance_stats = []
+    #records pairs dropped due to not having >2 senses reach min_per_sense
+    dropped_pairs = []
+
+    for p in pairs:
+        pid = p["pair_id"]
+        #get all sentence pairs that match pid from raw_buckets
+        buckets = raw_buckets.get(pid,{})
+        #keep bucket items that have more sentence pairs than min_per_sense
+        viable = {c: rows for c, rows in buckets.items() if len(rows) >= args.min_per_sense}
+        #count all sentences for a given lemma found in current pair p's candidates
+        raw_counts = {c: len(buckets.get(c,[])) for c in p["candidates"]}
+
+        #cannot have in LoRA dataset if there's only 1 lemma that fulfills min_per_sense
+        #as it wouldn't be helpful to test disambiguation accuracy when translating
+        if len(viable) < 2:
+            dropped_pairs.append({
+                "pair_id":pid,
+                "category":p["category"],
+                "raw_counts":raw_counts
+            })
+            continue
+
+        #set cap for a specific candidate's sentence pair count as either max_per_sense
+        #or min found from all candidates in the current pair p
+        cap = min(
+            min(len(rows) for rows in viable.values()),
+            args.max_per_sense)
+
+        bal_buckets: dict[str,list[dict]] = {}
+        bal_counts = {}
+
+        #fill after-balanced buckets and counts for each pair in viable
+        for c, rows in viable.items():
+            sampled = rows.copy()
+            rng.shuffle(sampled)
+            #keep cap amount of sampled sentence pairs per viable lemma
+            sampled = sampled[:cap]
+            
+            bal_buckets[c] = sampled
+            bal_counts[c] = len(sampled)
+            funnel["balanced_pair_rows"] += len(sampled)
+
+        balanced_by_pair[pid] = bal_buckets
+
+        pair_balance_stats.append({
+            "pair_id":pid,
+            "category":p["category"],
+            "raw_counts":raw_counts,
+            "balanced_counts":bal_counts,
+        })
+
+    #stratified 80/20 pair-level split by categories A-D
+    by_cat: dict[str,list[str]] = defaultdict(list)
+
+    #collect all pids in balanced_by_pair into categories A-D into by_cat[category]
+    for pid in balanced_by_pair:
+        by_cat[pair_by_id[pid]["category"]].append(pid)
+
+    seen_pids, unseen_pids = [],[]
+    #add 20% of pids to unseen and 80% to seen
+    for _, pids in sorted(by_cat.items()):
+        pids_shuffled = pids.copy()
+        rng.shuffle(pids_shuffled)
+        n_unseen = max(1, round(0.20 * len(pids_shuffled)))
+        unseen_pids.extend(pids_shuffled[:n_unseen])
+        seen_pids.extend(pids_shuffled[n_unseen:])
+
+    train_pair_rows, val_rows, test_seen_rows, test_unseen_rows = [],[],[],[]
+    used_en: set[str] = set()
+
+    #populate test_unseen_rows with 20% of selected balanced pairs with unseen_pids
+    for pid in unseen_pids:
+        for rows in balanced_by_pair[pid].values():
+            for r in rows:
+                en_norm = normalize_en(r["en"])
+                if en_norm not in used_en:
+                    used_en.add(en_norm)
+                    test_unseen_rows.append(r)
+
+    #populate train, val, and test_seen with 80% of selected balanced pairs
+    # with seen_pids in 80/10/10 split
+    for pid in seen_pids:
+        for _, rows in balanced_by_pair[pid].items():
+            rows_shuffled = rows.copy()
+            rng.shuffle(rows_shuffled)
+            n = len(rows_shuffled)
+            n_val = max(1, round(0.10 * n))
+            n_test = max(1, round(0.10 * n))
+
+            #add first 10% of sentence pairs found in seen-marked balanced pairs
+            #to validate set
+            for r in rows_shuffled[:n_val]:
+                en_norm = normalize_en(r["en"])
+                if en_norm not in used_en:
+                    used_en.add(en_norm)
+                    val_rows.append(r)
+
+            #second 10% of sentence pairs found in seen-marked balanced pairs
+            #to test_seen set
+            for r in rows_shuffled[n_val : n_val + n_test]:
+                en_norm = normalize_en(r["en"])
+                if en_norm not in used_en:
+                    used_en.add(en_norm)
+                    test_seen_rows.append(r)
+
+            #last 80% of sentence pairs found in seen-marked balanced pairs
+            #to train_pair set
+            for r in rows_shuffled[n_val + n_test :]:
+                en_norm = normalize_en(r["en"])
+                if en_norm not in used_en:
+                    used_en.add(en_norm)
+                    train_pair_rows.append(r)
+
+    #25% general anchoring mix in train.jsonl (add to train_pairs)
+    n_anchors = round(0.25 * len(train_pair_rows))
+    rng.shuffle(regularization_pool)
+    selected_anchors = []
+    for r in regularization_pool:
+        if len(selected_anchors) >= n_anchors:
+            break
+        en_norm = normalize_en(r["en"])
+        if en_norm not in used_en and en_norm not in flores_en:
+            used_en.add(en_norm)
+            selected_anchors.append(r)
+
+    train_rows = train_pair_rows + selected_anchors
+    rng.shuffle(train_rows)
+    rng.shuffle(train_pair_rows)
+
+    #write all splits of final filtered data rows to .jsonl
+    write_jsonl(args.out_dir / "train.jsonl", train_rows)
+    write_jsonl(args.out_dir / "train_no_anchor.jsonl", train_pair_rows)
+    write_jsonl(args.out_dir / "val.jsonl", val_rows)
+    write_jsonl(args.out_dir / "test_seen.jsonl", test_seen_rows)
+    write_jsonl(args.out_dir / "test_unseen.jsonl", test_unseen_rows)
+    write_jsonl(args.out_dir / "flores_devtest.jsonl", flores_rows)
+
+    #collect stats accumulated while building final dataset
+    stats = {
+        "funnel": funnel,
+        "viable_pairs": len(balanced_by_pair),
+        "seen_pairs": len(seen_pids),
+        "unseen_pairs": len(unseen_pids),
+        "dropped_pairs_count": len(dropped_pairs),
+        "dropped_pairs": dropped_pairs,
+        "pair_balance_stats": pair_balance_stats,
+        "splits": {
+            "train": len(train_rows),
+            "train_no_anchor": len(train_pair_rows),
+            "train_anchors": len(selected_anchors),
+            "val": len(val_rows),
+            "test_seen": len(test_seen_rows),
+            "test_unseen": len(test_unseen_rows),
+            "flores_devtest": len(flores_rows),
+        },
+    }
+    (args.out_dir / "build_stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("Build complete! Split sizes:", stats["splits"])
+
+
+if __name__ == "__main__":
+    main()
+
 
     

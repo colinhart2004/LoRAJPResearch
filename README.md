@@ -89,15 +89,15 @@ All raw corpora live under `data/raw/`. Ensure the directory exists first.
 
 ### 2. JParaCrawl v3.0 (EN–JA)
 
-- **Variant to download:** **JParaCrawl v3.0 — English–Japanese Bilingual Corpus (`en-ja.tar.gz`)**.
+- **Variant to download:** **JParaCrawl v3.0 — English–Japanese (`en-ja`, Moses format: `en-ja.txt.zip`)** from OPUS.
 - **Download & Unpack:**
-  1. Visit https://www.kecl.ntt.co.jp/icl/lirg/jparacrawl/, accept NTT's research Terms of Use, and download **`en-ja.tar.gz`** (`https://www.kecl.ntt.co.jp/icl/lirg/jparacrawl/release/3.0/bitext/en-ja.tar.gz`) into `data/raw/en-ja.tar.gz`. *(OPUS mirror if NTT is down: https://opus.nlpl.eu/datasets/JParaCrawl)*
-  2. Unpack with Windows 11's built-in `tar`:
+  1. Visit https://opus.nlpl.eu/datasets/JParaCrawl, choose **v3.0** (`en`–`ja`), and download the **Moses** archive (**`en-ja.txt.zip`**) into `data/raw/en-ja.txt.zip`.
+  2. Unpack into `data/raw/en-ja.txt/`:
      ```powershell
-     tar -xzf "data\raw\en-ja.tar.gz" -C "data\raw"
+     Expand-Archive -Path "data\raw\en-ja.txt.zip" -DestinationPath "data\raw\en-ja.txt" -Force
      ```
-     or with an unzip application if OPUS mirror was used
-  3. Produces `data/raw/en-ja/en-ja.bicleaner05.txt` (UTF-8 TSV, 5 columns: `EN domain`, `JA domain`, `Bicleaner score >= 0.5`, `English`, `Japanese`).
+     *(Or extract `data/raw/en-ja.txt.zip` into `data/raw/en-ja.txt/` with an archive tool such as 7-Zip.)*
+  3. Produces `data/raw/en-ja.txt/JParaCrawl.en-ja.en` and `data/raw/en-ja.txt/JParaCrawl.en-ja.ja` (line-aligned UTF-8 plain text, one sentence per line).
 
 ### 3. FLORES-200 (`devtest`, 1012 EN–JA rows)
 
@@ -117,5 +117,5 @@ All raw corpora live under `data/raw/`. Ensure the directory exists first.
 Confirm all expected unpacked files exist (if using the alternative Tatoeba export, check `data\raw\tatoeba\tatoeba_eng_jpn.tsv` instead of `data\raw\tatoeba\jpn.txt`):
 
 ```powershell
-Test-Path "data\raw\tatoeba\jpn.txt", "data\raw\en-ja\en-ja.bicleaner05.txt", "data\raw\flores200_dataset\devtest\eng_Latn.devtest", "data\raw\flores200_dataset\devtest\jpn_Jpan.devtest"
+Test-Path "data\raw\tatoeba\jpn.txt", "data\raw\en-ja.txt\JParaCrawl.en-ja.en", "data\raw\en-ja.txt\JParaCrawl.en-ja.ja", "data\raw\flores200_dataset\devtest\eng_Latn.devtest", "data\raw\flores200_dataset\devtest\jpn_Jpan.devtest"
 ```
