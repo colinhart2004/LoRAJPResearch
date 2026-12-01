@@ -1,6 +1,6 @@
 # COSC 461/561 Project 2: LoRA Fine-Tuning of Qwen 2.5 on Context-Dependent Japanese Lexical Pairs
 
-Course project investigating whether LoRA fine-tuning of `Qwen2.5-3B-Instruct` (or `Qwen2.5-7B-Instruct`) improves disambiguation accuracy and semantic translation accuracy (EN→JA) on context-dependent Japanese lexical pairs.
+Course project investigating whether LoRA fine-tuning of `Qwen2.5-3B-Instruct` improves disambiguation accuracy and semantic translation accuracy (EN→JA) on context-dependent Japanese lexical pairs.
 
 ---
 
