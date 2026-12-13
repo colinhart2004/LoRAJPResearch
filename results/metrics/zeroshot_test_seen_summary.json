@@ -1,0 +1,19 @@
+{
+  "n_evaluated": 200,
+  "counts": {
+    "Correct": 41,
+    "Paraphrase": 154,
+    "Distractor": 5
+  },
+  "strict_accuracy": 0.205,
+  "conditional_accuracy": 0.8913,
+  "chrf_pp": 16.15,
+  "bleu_char": 23.77,
+  "by_category": {
+    "A": {
+      "Correct": 41,
+      "Paraphrase": 154,
+      "Distractor": 5
+    }
+  }
+}
