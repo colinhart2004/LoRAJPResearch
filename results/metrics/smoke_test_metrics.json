@@ -1,0 +1,6 @@
+{
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "steps": 10,
+  "loss": 1.8446487784385681,
+  "peak_vram_gb": 7.04
+}

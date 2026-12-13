@@ -1,0 +1,6 @@
+Stage,Rows_Remaining,Rows_Dropped
+Raw Streamed Pool of Datasets,2117022,0
+Length & Script Filter,1776755,340267
+Unique Normalized EN,1557676,219079
+Single-Candidate Match,528852,1028824
+~50/50 Sense Balancing,13866,514986
