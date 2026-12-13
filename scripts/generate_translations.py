@@ -25,6 +25,16 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, HqqConfig
 
 SYSTEM_PROMPT = "Translate the English sentence into natural Japanese. Output only the translation."
 
+#build few shots into msg
+def build_messages(en_text: str, few_shots: list[dict]) -> list[dict]:
+    msgs = [{"role": "system", "content": SYSTEM_PROMPT}]
+    for ex in few_shots:
+        msgs.append({"role": "user", "content": ex["en"]})
+        msgs.append({"role": "assistant", "content": ex["jp"]})
+    msgs.append({"role": "user", "content": en_text})
+    return msgs
+
+
 
 def main() -> None:
     parser = argparse.ArgumentParser()
@@ -32,8 +42,9 @@ def main() -> None:
     parser.add_argument("--output-file", type=Path, default=Path("results/predictions/zeroshot_test_seen.jsonl"))
     parser.add_argument("--model-id", type=str, default="Qwen/Qwen2.5-3B-Instruct")
     parser.add_argument("--adapter", type=Path, default=None)
+    parser.add_argument("--few-shot-file", type=Path, default=None)
     parser.add_argument("--batch-size", type=int, default=8)
-    parser.add_argument("--limit", type=int, default=200)
+    parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args()
 
     #load test data from input_file
@@ -41,6 +52,12 @@ def main() -> None:
     if args.limit > 0:
         rows = rows[: args.limit]
 
+    #fetch few_shot rows
+    few_shots = []
+    if args.few_shot_file is not None:
+        few_shots = json.loads(args.few_shot_file.read_text(encoding="utf-8"))
+
+    #initialize tokenizer and padding token
     tokenizer = AutoTokenizer.from_pretrained(args.model_id, padding_side="left")
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
@@ -62,7 +79,7 @@ def main() -> None:
             batch = rows[i : i + args.batch_size]
             prompts = [
                 tokenizer.apply_chat_template(
-                    [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": r["en"]}],
+                    build_messages(r["en"],few_shots),
                     tokenize=False,
                     add_generation_prompt=True,
                 )
