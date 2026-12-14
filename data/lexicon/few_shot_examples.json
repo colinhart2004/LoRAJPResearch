@@ -1,0 +1,140 @@
+[
+  {
+    "id": "tatoeba_0104084",
+    "pair_id": "A_17_sou",
+    "category": "A",
+    "target_lemma": "添う",
+    "distractor_lemmas": [
+      "沿う"
+    ],
+    "en": "I'm sorry, but we can't meet your requirements.",
+    "jp": "ご期待に添いかねます。"
+  },
+  {
+    "id": "jparacrawl_01824954",
+    "pair_id": "A_09_osameru",
+    "category": "A",
+    "target_lemma": "治める",
+    "distractor_lemmas": [
+      "収める",
+      "納める"
+    ],
+    "en": "(12) A deacon must be faithful to his wife and must manage his children and his household well.",
+    "jp": "(12) 執事は、ひとりの妻の夫であって、子どもと家庭をよく治める人でなければなりません。"
+  },
+  {
+    "id": "jparacrawl_01132302",
+    "pair_id": "A_15_sasu",
+    "category": "A",
+    "target_lemma": "刺す",
+    "distractor_lemmas": [
+      "差す",
+      "指す"
+    ],
+    "en": "The everyday lives of individuals are naturally led separately, but I look forward to seeing where this movement toward plugging into a favorite community once in a while to enjoy \"live\" and \"shared\" entertainment will lead.",
+    "jp": "日常においてはもちろん、一人ひとりが分断された生活を送っているのだが、たまには好きなコミュニティにソケットを刺すように参加したり、「ライブ」と「共感」のエンターテインメントを楽しむという動きが出てきたことに今後の期待が持てた。"
+  },
+  {
+    "id": "jparacrawl_01691879",
+    "pair_id": "B_02_kaitou",
+    "category": "B",
+    "target_lemma": "解答",
+    "distractor_lemmas": [
+      "回答"
+    ],
+    "en": "This is a NP-complete problem but fortunately for us we don't need the perfect solution, just a good enough one.",
+    "jp": "この問題は NP 完全な問題ですが、幸い私たちの目的は、完全な解答ではなく「十分な」解答を得ることです。"
+  },
+  {
+    "id": "jparacrawl_00380060",
+    "pair_id": "B_02_kaitou",
+    "category": "B",
+    "target_lemma": "回答",
+    "distractor_lemmas": [
+      "解答"
+    ],
+    "en": "You will then be asked to answer 240 questions.",
+    "jp": "そのうえで、240問の質問に回答していきます。"
+  },
+  {
+    "id": "jparacrawl_01501176",
+    "pair_id": "B_22_fudan",
+    "category": "B",
+    "target_lemma": "不断",
+    "distractor_lemmas": [
+      "普段"
+    ],
+    "en": "Both should observe the dictates of wisdom, and strive diligently to serve the best interests of the Faith.",
+    "jp": "両者とも英知にしたがい、信教の最善の利益を促進するために不断に努力しなければならない。"
+  },
+  {
+    "id": "jparacrawl_01438561",
+    "pair_id": "C_10_endure",
+    "category": "C",
+    "target_lemma": "凌ぐ",
+    "distractor_lemmas": [
+      "耐える",
+      "持ちこたえる"
+    ],
+    "en": "New elements have been added to the battle system, which makes this entry stand out from its predecessors.",
+    "jp": "バトルシステムも様々な要素が追加され、前作を凌ぐ作品に仕上がっています。"
+  },
+  {
+    "id": "jparacrawl_01644464",
+    "pair_id": "C_04_think",
+    "category": "C",
+    "target_lemma": "思う",
+    "distractor_lemmas": [
+      "考える"
+    ],
+    "en": "“I think at some point we start to slow down demand,” he added.",
+    "jp": "「ある時点で需要が鈍化し始めると思う」と彼は付け加えた。"
+  },
+  {
+    "id": "jparacrawl_00344109",
+    "pair_id": "C_04_think",
+    "category": "C",
+    "target_lemma": "考える",
+    "distractor_lemmas": [
+      "思う"
+    ],
+    "en": "So how can we get people to start thinking in Chinese?",
+    "jp": "どうやって中国語で物を考え始めるのでしょうか。"
+  },
+  {
+    "id": "tatoeba_0114848",
+    "pair_id": "D_21_ask_register",
+    "category": "D",
+    "target_lemma": "伺う",
+    "distractor_lemmas": [
+      "尋ねる",
+      "問う"
+    ],
+    "en": "Is it OK if I ask you a few questions about your medical history?",
+    "jp": "既往歴について、幾つかお伺いしてもよろしいですか？"
+  },
+  {
+    "id": "tatoeba_0075376",
+    "pair_id": "D_25_give_receive",
+    "category": "D",
+    "target_lemma": "あげる",
+    "distractor_lemmas": [
+      "くれる",
+      "もらう"
+    ],
+    "en": "Tom forgot to buy a gift for Mary.",
+    "jp": "トムはメアリーにあげるプレゼントを買い忘れていました。"
+  },
+  {
+    "id": "jparacrawl_00865290",
+    "pair_id": "D_23_eat_register",
+    "category": "D",
+    "target_lemma": "召し上がる",
+    "distractor_lemmas": [
+      "食べる",
+      "頂く"
+    ],
+    "en": "After opening, put it in the refrigerator and consume as soon as possible.",
+    "jp": "開封後は冷蔵庫に入れ、お早めにお召し上がりください。"
+  }
+]

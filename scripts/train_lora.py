@@ -170,6 +170,7 @@ def main() -> None:
         model=model,
         args=train_args,
         train_dataset=train_ds,
+        eval_dataset=val_ds,
         data_collator=CausalLMCollator(tokenizer.pad_token_id),
         processing_class=tokenizer,
     )

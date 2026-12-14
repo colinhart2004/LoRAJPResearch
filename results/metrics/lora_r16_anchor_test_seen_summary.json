@@ -1,0 +1,52 @@
+{
+  "n_rows": 1095,
+  "n_evaluated": 1095,
+  "counts": {
+    "Correct": 493,
+    "Paraphrase": 542,
+    "Distractor": 53,
+    "Both_or_Malformed": 7
+  },
+  "strict_accuracy": 0.4502,
+  "conditional_accuracy": 0.9029,
+  "chrf_pp": 24.0,
+  "bleu_char": 32.99,
+  "by_category": {
+    "A": {
+      "Correct": 123,
+      "Paraphrase": 122,
+      "Distractor": 10,
+      "Both_or_Malformed": 1,
+      "n": 256,
+      "strict_accuracy": 0.4805,
+      "conditional_accuracy": 0.9248
+    },
+    "B": {
+      "Paraphrase": 81,
+      "Correct": 70,
+      "Distractor": 5,
+      "Both_or_Malformed": 2,
+      "n": 158,
+      "strict_accuracy": 0.443,
+      "conditional_accuracy": 0.9333
+    },
+    "C": {
+      "Paraphrase": 170,
+      "Correct": 159,
+      "Distractor": 23,
+      "Both_or_Malformed": 2,
+      "n": 354,
+      "strict_accuracy": 0.4492,
+      "conditional_accuracy": 0.8736
+    },
+    "D": {
+      "Correct": 141,
+      "Paraphrase": 169,
+      "Distractor": 15,
+      "Both_or_Malformed": 2,
+      "n": 327,
+      "strict_accuracy": 0.4312,
+      "conditional_accuracy": 0.9038
+    }
+  }
+}

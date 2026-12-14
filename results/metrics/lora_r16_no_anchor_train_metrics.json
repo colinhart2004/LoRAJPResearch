@@ -1,0 +1,18 @@
+{
+  "run_name": "lora_r16_no_anchor",
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "train_file": "data\\processed\\train_no_anchor.jsonl",
+  "train_rows": 8750,
+  "val_rows": 1091,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "epochs": 2,
+  "learning_rate": 0.0001,
+  "seed": 42,
+  "trainable_params": 29933568,
+  "all_params": 3115872256,
+  "train_loss": 1.485,
+  "best_eval_loss": 1.4828,
+  "peak_vram_gb": 7.84,
+  "elapsed_seconds": 6611.3
+}
