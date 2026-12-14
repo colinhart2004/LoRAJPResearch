@@ -1,0 +1,16 @@
+run_id,model,split,n_rows,strict_acc,cond_acc,chrf_pp,bleu,correct,distractor,paraphrase
+zeroshot,Zero-Shot,test_seen,1095,0.2247,0.8425,17.3,25.65,246.0,46.0,801.0
+zeroshot,Zero-Shot,test_unseen,2854,0.2737,0.8905,17.96,26.52,781.0,96.0,1967.0
+zeroshot,Zero-Shot,flores,1012,,,23.14,33.85,,,
+fewshot,12-Shot ICL,test_seen,1095,0.2137,0.8509,17.95,25.99,234.0,41.0,818.0
+fewshot,12-Shot ICL,test_unseen,2854,0.267,0.8923,18.83,27.35,762.0,92.0,1992.0
+fewshot,12-Shot ICL,flores,1012,,,23.48,33.61,,,
+lora_r16_anchor,LoRA r=16 (Anchor),test_seen,1095,0.4502,0.9029,24.0,32.99,493.0,53.0,542.0
+lora_r16_anchor,LoRA r=16 (Anchor),test_unseen,2854,0.2779,0.893,24.07,33.42,793.0,95.0,1962.0
+lora_r16_anchor,LoRA r=16 (Anchor),flores,1012,,,24.92,35.42,,,
+lora_r16_no_anchor,LoRA r=16 (No Anchor),test_seen,1095,0.4639,0.9055,24.58,33.75,508.0,53.0,531.0
+lora_r16_no_anchor,LoRA r=16 (No Anchor),test_unseen,2854,0.2705,0.8915,24.25,33.63,772.0,94.0,1986.0
+lora_r16_no_anchor,LoRA r=16 (No Anchor),flores,1012,,,24.73,35.34,,,
+lora_r8_anchor,LoRA r=8 (Anchor),test_seen,1095,0.4338,0.9013,23.4,32.64,475.0,52.0,561.0
+lora_r8_anchor,LoRA r=8 (Anchor),test_unseen,2854,0.2779,0.89,23.83,33.17,793.0,98.0,1961.0
+lora_r8_anchor,LoRA r=8 (Anchor),flores,1012,,,24.58,34.83,,,
